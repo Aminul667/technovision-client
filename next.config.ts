@@ -1,0 +1,45 @@
+import type { NextConfig } from "next";
+
+// Public domain of the Cloudflare R2 bucket (e.g. "media.example.com"), so
+// next/image can optimise uploaded media.
+const r2Hostname = process.env.R2_PUBLIC_HOSTNAME;
+
+const nextConfig: NextConfig = {
+  // No large serverActions bodySizeLimit needed: files upload straight from
+  // the browser to R2; server actions only carry small JSON.
+  images: {
+    formats: ["image/avif", "image/webp"],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+      },
+      {
+        protocol: "https",
+        hostname: "plus.unsplash.com",
+      },
+      // Legacy media uploaded before the move to R2.
+      {
+        protocol: "https",
+        hostname: "res.cloudinary.com",
+      },
+      ...(r2Hostname
+        ? [{ protocol: "https" as const, hostname: r2Hostname }]
+        : []),
+      {
+        protocol: "https",
+        hostname: "www.startech.com.bd",
+      },
+    ],
+  },
+  async rewrites() {
+    return [
+      {
+        source: "/api/auth/:path*",
+        destination: `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/auth/:path*`,
+      },
+    ];
+  },
+};
+
+export default nextConfig;
