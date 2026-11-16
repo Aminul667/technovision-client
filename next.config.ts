@@ -38,6 +38,13 @@ const nextConfig: NextConfig = {
         source: "/api/auth/:path*",
         destination: `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/auth/:path*`,
       },
+      // The shopping assistant chat is called from the browser (not a server
+      // action) so the backend's per-IP rate limit sees each customer's IP
+      // instead of every request sharing the Next server's.
+      {
+        source: "/api/v1/assistant/:path*",
+        destination: `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v1/assistant/:path*`,
+      },
     ];
   },
 };

@@ -2,6 +2,8 @@ import { productService } from "@/services/product.service";
 import ProductDetail from "@/components/Pages/Products/ProductDetail";
 import { TProductDetailProps } from "@/types/product.type";
 import { Metadata } from "next";
+import { Suspense } from "react";
+import SimilarProducts from "@/components/Pages/Products/SimilarProducts";
 
 interface ProductDetailPageProps {
   params: Promise<{ slug: string; productId: string }>;
@@ -44,7 +46,14 @@ const ProductDetailPage = async ({ params }: ProductDetailPageProps) => {
     );
   }
 
-  return <ProductDetail product={product} />;
+  return (
+    <>
+      <ProductDetail product={product} />
+      <Suspense fallback={null}>
+        <SimilarProducts productId={product.id} />
+      </Suspense>
+    </>
+  );
 };
 
 export default ProductDetailPage;

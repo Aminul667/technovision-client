@@ -56,8 +56,10 @@ export const config = {
   matcher: [
     "/login",
     "/signup",
-    "/cart",
-    "/cart/:path*",
+    // /cart is open to guests (guest cart); login is required from checkout
+    // on, and the redirect param brings them back to /checkout afterwards.
+    "/checkout",
+    "/checkout/:path*",
     "/dashboard",
     "/dashboard/:path*",
     "/admin-dashboard",

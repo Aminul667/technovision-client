@@ -1,9 +1,8 @@
 "use client";
 
 import { useState, useMemo, useTransition, useRef, useEffect } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { useWishlist } from "@/components/Providers/WishlistProvider";
 import Image from "next/image";
 import Link from "next/link";
 import { TProductDetailProps } from "@/types/product.type";
@@ -39,8 +38,6 @@ const VARIANT_ATTRIBUTES: VariantAttribute[] = [
 
 const ProductDetail = ({ product }: { product: TProductDetailProps }) => {
   const router = useRouter();
-  const pathname = usePathname();
-  const { isLoggedIn } = useWishlist();
   const { variants } = product;
   const [selectedVariantId, setSelectedVariantId] = useState<string>(
     variants[0]?.id ?? "",
@@ -556,17 +553,13 @@ const ProductDetail = ({ product }: { product: TProductDetailProps }) => {
               className="mt-5 w-full bg-primary cursor-pointer"
               disabled={selectedVariant.stock <= 0 || isAddingToCart}
               onClick={() => {
-                if (!isLoggedIn) {
-                  // Send the user to login and bring them back to this product.
-                  toast.info("Log in to add items to your cart");
-                  router.push(
-                    `/login?redirect=${encodeURIComponent(pathname)}`,
-                  );
-                  return;
-                }
-
+                // Guests can add to cart too; login is asked for at checkout.
                 startAddToCart(async () => {
-                  await addCartItem(selectedVariant.id);
+                  const res = await addCartItem(selectedVariant.id);
+                  if (res?.error) {
+                    toast.error(res.error.message);
+                    return;
+                  }
                   router.refresh();
                 });
               }}

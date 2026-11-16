@@ -2,9 +2,13 @@
 
 import { cartService } from "@/services/cart.service";
 import { revalidateTag } from "next/cache";
+import { clearGuestCartId, getOrCreateGuestCartId } from "@/lib/guestCart";
 
 export const addCartItem = async (variantId: string, quantity: number = 1) => {
-  const res = await cartService.addCartItem(variantId, quantity);
+  // Guests need an id before their first item. For logged-in users the id is
+  // harmless — the backend uses their account cart (merging any guest items).
+  const guestId = await getOrCreateGuestCartId();
+  const res = await cartService.addCartItem(variantId, quantity, guestId);
   if (!res?.error) {
     revalidateTag("cart", "default");
   }
@@ -25,6 +29,14 @@ export const removeCartItem = async (cartItemId: string) => {
     revalidateTag("cart", "default");
   }
   return res;
+};
+
+// Called on logout: the next visitor on this browser starts a fresh guest
+// cart instead of inheriting this one. The user's own cart stays on their
+// account.
+export const resetGuestCart = async () => {
+  await clearGuestCartId();
+  revalidateTag("cart", "default");
 };
 
 export const clearCart = async () => {

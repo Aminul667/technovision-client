@@ -6,6 +6,7 @@ import { userService } from "@/services/user.service";
 import { cartService } from "@/services/cart.service";
 import { wishlistService } from "@/services/wishlist.service";
 import { WishlistProvider } from "@/components/Providers/WishlistProvider";
+import ShoppingAssistant from "@/components/Shared/Assistant/ShoppingAssistant";
 
 const CommonLayout = async ({
   children,
@@ -30,6 +31,7 @@ const CommonLayout = async ({
       />
       {children}
       <Footer />
+      <ShoppingAssistant />
     </WishlistProvider>
   );
 };
