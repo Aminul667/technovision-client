@@ -14,7 +14,6 @@ import {
 import useUrlFormModal from "@/hooks/useUrlFormModal";
 import { colorSchema, TColor } from "@/schema";
 import { TColorProps } from "@/types/product.type";
-import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 /** Add / edit colour modal (?create=1 or ?edit=<id>). */
@@ -28,8 +27,7 @@ const ColorFormDialog = ({
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 }) => {
-  const router = useRouter();
-  const { open, editing, close } = useUrlFormModal(
+  const { open, editing, close, closeAndRefresh } = useUrlFormModal(
     colors,
     openProp !== undefined && onOpenChange
       ? { open: openProp, onOpenChange }
@@ -50,8 +48,7 @@ const ColorFormDialog = ({
       toast.success(isEdit ? "Colour updated" : "Colour created", {
         id: toastId,
       });
-      close();
-      router.refresh();
+      closeAndRefresh();
     } catch {
       toast.error("Something went wrong!", { id: toastId });
     }
