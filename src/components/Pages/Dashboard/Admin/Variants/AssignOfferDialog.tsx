@@ -35,19 +35,30 @@ const AssignOfferDialog = ({
   variantModel,
 }: AssignOfferDialogProps) => {
   const [offers, setOffers] = useState<TOfferProps[]>([]);
-  const [loadingOffers, setLoadingOffers] = useState(false);
+  const [loadingOffers, setLoadingOffers] = useState(open);
+
+  // Show the spinner from the first frame after opening.
+  const [prevOpen, setPrevOpen] = useState(open);
+  if (open !== prevOpen) {
+    setPrevOpen(open);
+    if (open) setLoadingOffers(true);
+  }
 
   useEffect(() => {
-    if (open) {
-      setLoadingOffers(true);
-      getOffers()
-        .then((res) => {
-          if (!res.error) {
-            setOffers(res.data.data);
-          }
-        })
-        .finally(() => setLoadingOffers(false));
-    }
+    if (!open) return;
+    let cancelled = false;
+    getOffers()
+      .then((res) => {
+        if (!cancelled && !res.error) {
+          setOffers(res.data.data);
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingOffers(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [open]);
 
   const onSubmit = async (data: TAssignOfferForm) => {

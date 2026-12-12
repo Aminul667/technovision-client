@@ -19,7 +19,6 @@ import { promoFormSchema, TPromoForm, TPromoPayload } from "@/schema";
 import { TPromoProps } from "@/types";
 import { CloudUpload, Info, Loader2 } from "lucide-react";
 import useUrlFormModal from "@/hooks/useUrlFormModal";
-import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 // datetime-local inputs need "YYYY-MM-DDTHH:mm" in the viewer's local time.
@@ -52,8 +51,7 @@ const PromoFormDialog = ({
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 }) => {
-  const router = useRouter();
-  const { open, editing: promo, close } = useUrlFormModal(
+  const { open, editing: promo, close, closeAndRefresh } = useUrlFormModal(
     promos,
     openProp !== undefined && onOpenChange
       ? { open: openProp, onOpenChange }
@@ -101,8 +99,7 @@ const PromoFormDialog = ({
       toast.success(isEdit ? "Promo updated" : "Promo created", {
         id: toastId,
       });
-      close();
-      router.refresh();
+      closeAndRefresh();
     } catch {
       toast.error("Something went wrong!", { id: toastId });
     }

@@ -7,6 +7,14 @@ const r2Hostname = process.env.R2_PUBLIC_HOSTNAME;
 const nextConfig: NextConfig = {
   // No large serverActions bodySizeLimit needed: files upload straight from
   // the browser to R2; server actions only carry small JSON.
+  experimental: {
+    // The optimizer gives up on an upstream image after 7s by default. Many
+    // uploaded images are 1.5–2.5 MB PNGs, and a cold page load fetches a
+    // dozen at once from R2, which can exceed that ("upstream image response
+    // timed out" / 504). Optimised results are cached, so this only affects
+    // the first request for each image size.
+    imgOptTimeoutInSeconds: 30,
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [

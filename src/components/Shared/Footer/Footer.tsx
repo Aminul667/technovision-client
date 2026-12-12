@@ -1,4 +1,5 @@
-import { FacebookIcon, InstagramIcon, Mail, Phone, MapPin } from "lucide-react";
+import { FacebookIcon, InstagramIcon } from "@/components/icons/brand-icons";
+import { Mail, Phone, MapPin } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import logo from "../../../assets/logo/logo.png";

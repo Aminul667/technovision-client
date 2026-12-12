@@ -15,7 +15,6 @@ import {
 import useUrlFormModal from "@/hooks/useUrlFormModal";
 import { brandSchema, TBrand } from "@/schema";
 import { TBrandProps } from "@/types/product.type";
-import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 /** Add / edit brand modal (?create=1 or ?edit=<id>). */
@@ -29,8 +28,7 @@ const BrandFormDialog = ({
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 }) => {
-  const router = useRouter();
-  const { open, editing, close } = useUrlFormModal(
+  const { open, editing, close, closeAndRefresh } = useUrlFormModal(
     brands,
     openProp !== undefined && onOpenChange
       ? { open: openProp, onOpenChange }
@@ -51,8 +49,7 @@ const BrandFormDialog = ({
       toast.success(isEdit ? "Brand updated" : "Brand created", {
         id: toastId,
       });
-      close();
-      router.refresh();
+      closeAndRefresh();
     } catch {
       toast.error("Something went wrong!", { id: toastId });
     }

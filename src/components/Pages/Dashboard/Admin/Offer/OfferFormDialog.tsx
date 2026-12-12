@@ -16,7 +16,6 @@ import { OFFER_TYPE_OPTIONS } from "@/constants/constant";
 import { offerSchema, TOffer } from "@/schema/offer.schema";
 import { TOfferProps } from "@/types/offer.type";
 import useUrlFormModal from "@/hooks/useUrlFormModal";
-import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 /**
@@ -36,8 +35,7 @@ const OfferFormDialog = ({
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 }) => {
-  const router = useRouter();
-  const { open, editing: editing, close } = useUrlFormModal(
+  const { open, editing, close, closeAndRefresh } = useUrlFormModal(
     offers,
     openProp !== undefined && onOpenChange
       ? { open: openProp, onOpenChange }
@@ -58,8 +56,7 @@ const OfferFormDialog = ({
       toast.success(editing ? "Offer updated" : "Offer created", {
         id: toastId,
       });
-      close();
-      router.refresh();
+      closeAndRefresh();
     } catch {
       toast.error("Something went wrong!", { id: toastId });
     }

@@ -17,7 +17,6 @@ import { categoryConstant } from "@/constants/constant";
 import useUrlFormModal from "@/hooks/useUrlFormModal";
 import { categorySchema, TCategory } from "@/schema";
 import { TCategoryProps } from "@/types/product.type";
-import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 /** Add / edit category modal (?create=1 or ?edit=<id>). */
@@ -31,8 +30,7 @@ const CategoryFormDialog = ({
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 }) => {
-  const router = useRouter();
-  const { open, editing, close } = useUrlFormModal(
+  const { open, editing, close, closeAndRefresh } = useUrlFormModal(
     categories,
     openProp !== undefined && onOpenChange
       ? { open: openProp, onOpenChange }
@@ -53,8 +51,7 @@ const CategoryFormDialog = ({
       toast.success(isEdit ? "Category updated" : "Category created", {
         id: toastId,
       });
-      close();
-      router.refresh();
+      closeAndRefresh();
     } catch {
       toast.error("Something went wrong!", { id: toastId });
     }

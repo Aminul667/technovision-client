@@ -26,7 +26,7 @@ import {
 import { TUserStatus } from "@/types/user.type";
 import { Pencil, ShieldAlert } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode, useState } from "react";
 import { toast } from "sonner";
 
 const STATUS_DOT: Record<TUserStatus, string> = {
@@ -76,13 +76,18 @@ const UpdateCustomerStatusDialog = ({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
+  // Start from a clean form each time the dialog opens, or when the
+  // customer's current status changes while it is open.
+  const resetKey = `${open}:${currentStatus}`;
+  const [prevResetKey, setPrevResetKey] = useState(resetKey);
+  if (resetKey !== prevResetKey) {
+    setPrevResetKey(resetKey);
     if (open) {
       setStatus(currentStatus);
       setReason("");
       setErrors({});
     }
-  }, [open, currentStatus]);
+  }
 
   const requiresReason = status === "SUSPENDED" || status === "BANNED";
   const isDestructive = status === "BANNED";

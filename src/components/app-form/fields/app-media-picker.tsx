@@ -17,7 +17,6 @@ import { Check, ImageOff, Loader2, Plus, Upload, X } from "lucide-react";
 import {
   ReactNode,
   useCallback,
-  useEffect,
   useRef,
   useState,
 } from "react";
@@ -91,13 +90,14 @@ const AppMediaPicker = <T extends FieldValues>({
     }
   }, []);
 
-  useEffect(() => {
-    if (!open) return;
+  // Opening starts from a clean selection and reloads the library.
+  const openPicker = () => {
     setPending([]);
     setTab("library");
     setSearch("");
+    setOpen(true);
     fetchMedia();
-  }, [open, fetchMedia]);
+  };
 
   const filteredMedia = search
     ? media.filter((m) =>
@@ -222,7 +222,7 @@ const AppMediaPicker = <T extends FieldValues>({
               {selectedUrls.length < effectiveMax && (
                 <button
                   type="button"
-                  onClick={() => setOpen(true)}
+                  onClick={openPicker}
                   className={cn(
                     "flex flex-col items-center justify-center h-24 border-2 border-dashed border-input rounded-md hover:border-ring hover:bg-muted/50 transition cursor-pointer text-muted-foreground",
                     tileClass,
