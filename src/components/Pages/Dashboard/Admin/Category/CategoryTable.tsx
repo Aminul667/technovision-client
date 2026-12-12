@@ -15,7 +15,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
 
 // Add/edit happen in CategoryFormDialog (opened via ?create=1 / ?edit=<id>).
@@ -30,9 +30,14 @@ const CategoryTable = ({ categories }: { categories: TCategoryProps[] }) => {
   const [isSavingOrder, setIsSavingOrder] = useState(false);
   const dragIndexRef = useRef<number | null>(null);
 
-  useEffect(() => {
+  // A fresh list from the server (after save, delete or router.refresh())
+  // replaces the local reorderable copy. Done during render, not in an effect,
+  // so the table never paints the stale list first.
+  const [prevCategories, setPrevCategories] = useState<TCategoryProps[]>(categories);
+  if (categories !== prevCategories) {
+    setPrevCategories(categories);
     setItems(categories);
-  }, [categories]);
+  }
 
   const saveOrder = async () => {
     setIsSavingOrder(true);
