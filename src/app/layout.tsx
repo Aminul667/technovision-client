@@ -26,8 +26,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      {/* Browser extensions (e.g. Grammarly) add data-* attributes to <body>
+          before React hydrates. This only silences attribute mismatches on
+          <body> itself, not on anything inside it. */}
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        suppressHydrationWarning
       >
         {children}
         <Toaster position="top-center" />
