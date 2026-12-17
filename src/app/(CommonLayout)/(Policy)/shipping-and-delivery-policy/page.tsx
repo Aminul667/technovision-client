@@ -74,8 +74,8 @@ const INLINE_LINKS: InlineLink[] = [
     internal: true,
   },
   {
-    token: "rahathssn@gmail.com",
-    href: "mailto:rahathssn@gmail.com",
+    token: "support@technovision.example",
+    href: "mailto:support@technovision.example",
   },
   {
     token: "www.royalmail.com/track-your-item",

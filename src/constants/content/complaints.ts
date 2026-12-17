@@ -137,7 +137,7 @@ export const formalIntro =
 export const formalChannels = [
   {
     label: "Email:",
-    text: "rahathssn@gmail.com (subject line: Formal Complaint)",
+    text: "support@technovision.example (subject line: Formal Complaint)",
   },
   {
     label: "Post:",

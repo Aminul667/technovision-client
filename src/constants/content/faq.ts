@@ -153,7 +153,7 @@ export const complaintsFaqs: FaqItem[] = [
   },
   {
     q: "How do I make a complaint?",
-    a: "Contact us via WhatsApp on +44 20 0000 0000. This is the fastest way to raise and resolve any issue. You can also call the same number, email rahathssn@gmail.com, or write to us at our London address. Please include your order number, a description of the issue, and what outcome you are looking for. See Section 2.",
+    a: "Contact us via WhatsApp on +44 20 0000 0000. This is the fastest way to raise and resolve any issue. You can also call the same number, email support@technovision.example, or write to us at our London address. Please include your order number, a description of the issue, and what outcome you are looking for. See Section 2.",
   },
   {
     q: "What happens if my complaint is outside your policies?",
@@ -165,7 +165,7 @@ export const complaintsFaqs: FaqItem[] = [
   },
   {
     q: "What is a formal complaint and how do I make one?",
-    a: "If your complaint is not resolved through our standard customer service process, you can escalate it as a formal complaint by emailing rahathssn@gmail.com or writing to us at 123 Example Street, London, EC1A 1AA. Please mark your message clearly as 'Formal Complaint' and include your full name, order number, and a description of the issue. See Section 4.4.",
+    a: "If your complaint is not resolved through our standard customer service process, you can escalate it as a formal complaint by emailing support@technovision.example or writing to us at 123 Example Street, London, EC1A 1AA. Please mark your message clearly as 'Formal Complaint' and include your full name, order number, and a description of the issue. See Section 4.4.",
   },
   {
     q: "What if my complaint is still not resolved after the formal process?",
@@ -293,7 +293,7 @@ export const returnsFaqs: FaqItem[] = [
   },
   {
     q: "How do I start a return or warranty claim?",
-    a: "The fastest way is WhatsApp on +44 20 0000 0000. You can also call the same number (Mon–Fri 10am–5pm, Sat 10am–2pm) or email rahathssn@gmail.com. Always contact us before sending anything back. See Section 3.1.",
+    a: "The fastest way is WhatsApp on +44 20 0000 0000. You can also call the same number (Mon–Fri 10am–5pm, Sat 10am–2pm) or email support@technovision.example. Always contact us before sending anything back. See Section 3.1.",
   },
 ];
 
@@ -333,11 +333,11 @@ export const privacyFaqs: FaqItem[] = [
   },
   {
     q: "Can I request a copy of my personal data?",
-    a: "Yes. Under UK GDPR you have the right to access all personal data we hold about you. Contact us at rahathssn@gmail.com and we will respond within one month. See Section 8.",
+    a: "Yes. Under UK GDPR you have the right to access all personal data we hold about you. Contact us at support@technovision.example and we will respond within one month. See Section 8.",
   },
   {
     q: "Can I ask you to delete my data?",
-    a: "Yes. You have the right to request erasure of your personal data in certain circumstances. Please note that some data must be kept by law for a minimum period such as transaction records for HMRC. Contact us at rahathssn@gmail.com. See Section 8.",
+    a: "Yes. You have the right to request erasure of your personal data in certain circumstances. Please note that some data must be kept by law for a minimum period such as transaction records for HMRC. Contact us at support@technovision.example. See Section 8.",
   },
   {
     q: "Can I opt out of marketing emails?",
@@ -345,7 +345,7 @@ export const privacyFaqs: FaqItem[] = [
   },
   {
     q: "How do I complain about how you have handled my data?",
-    a: "Please contact us first at rahathssn@gmail.com and we will do our best to resolve your concern. If you remain unsatisfied, you have the right to raise your concern with the relevant data protection supervisory authority. See Section 14.",
+    a: "Please contact us first at support@technovision.example and we will do our best to resolve your concern. If you remain unsatisfied, you have the right to raise your concern with the relevant data protection supervisory authority. See Section 14.",
   },
 ];
 

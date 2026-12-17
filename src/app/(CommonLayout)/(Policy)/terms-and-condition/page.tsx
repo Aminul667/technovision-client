@@ -73,8 +73,8 @@ const INLINE_LINKS: InlineLink[] = [
   { token: "Payment Terms", href: "/payment-terms", internal: true },
   { token: "Warranty page", href: "/warranty", internal: true },
   {
-    token: "rahathssn@gmail.com",
-    href: "mailto:rahathssn@gmail.com",
+    token: "support@technovision.example",
+    href: "mailto:support@technovision.example",
   },
 ];
 

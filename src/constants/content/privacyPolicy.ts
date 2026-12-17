@@ -10,7 +10,7 @@ export type LeadItem = { lead: string; text: string };
 export const commitment = [
   "At Techno Vision, we take your privacy seriously. This policy explains what personal data we collect, why we collect it, how we use it, who we share it with, and what your rights are.",
   "We will never sell your personal data to any third party. We only collect and use the data that is necessary for the purposes set out in this policy and we take all appropriate steps to keep it secure.",
-  "If you have any questions about how we handle your personal data, please contact us at rahathssn@gmail.com.",
+  "If you have any questions about how we handle your personal data, please contact us at support@technovision.example.",
 ];
 
 // 1. Who We Are
@@ -247,7 +247,7 @@ export const retentionOutro =
 
 // 8. Your Rights
 export const rightsIntro =
-  "Under UK GDPR and the Data Protection Act 2018, you have the following rights regarding your personal data. You can exercise any of these rights at any time by contacting us at rahathssn@gmail.com.";
+  "Under UK GDPR and the Data Protection Act 2018, you have the following rights regarding your personal data. You can exercise any of these rights at any time by contacting us at support@technovision.example.";
 
 export const rightsTable: PolicyTableData = {
   headers: ["Your Right", "What It Means"],
@@ -288,7 +288,7 @@ export const rightsTable: PolicyTableData = {
 };
 
 export const rightsOutro =
-  "To exercise any of your rights, please contact us in writing at rahathssn@gmail.com or by post to Techno Vision, 123 Example Street, London, England, EC1A 1AA. We may need to verify your identity before processing your request. We will respond within one month.";
+  "To exercise any of your rights, please contact us in writing at support@technovision.example or by post to Techno Vision, 123 Example Street, London, England, EC1A 1AA. We may need to verify your identity before processing your request. We will respond within one month.";
 
 // 9. Cookie Policy
 export const cookieIntro =
@@ -329,7 +329,7 @@ export const securityBullets = [
 ];
 
 export const securityOutro =
-  "While we take all reasonable steps to protect your data, no method of transmission over the internet is entirely secure. If you have any reason to believe your interaction with us is no longer secure, please contact us immediately at rahathssn@gmail.com.";
+  "While we take all reasonable steps to protect your data, no method of transmission over the internet is entirely secure. If you have any reason to believe your interaction with us is no longer secure, please contact us immediately at support@technovision.example.";
 
 // 11. Marketing
 export const marketing = [

@@ -66,8 +66,8 @@ export const metadata: Metadata = {
 // Inline references rendered as links wherever they appear in prose.
 const INLINE_LINKS: InlineLink[] = [
   {
-    token: "rahathssn@gmail.com",
-    href: "mailto:rahathssn@gmail.com",
+    token: "support@technovision.example",
+    href: "mailto:support@technovision.example",
   },
   {
     token: "Returns, Refunds and Cancellation Policy",

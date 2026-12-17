@@ -14,8 +14,8 @@ export const CONTACT = {
     href: "tel:+442000000000",
   },
   email: {
-    value: "rahathssn@gmail.com",
-    href: "mailto:rahathssn@gmail.com",
+    value: "support@technovision.example",
+    href: "mailto:support@technovision.example",
   },
   website: {
     value: "localhost:3000",
@@ -24,11 +24,11 @@ export const CONTACT = {
   socials: {
     instagram: {
       label: "Instagram",
-      href: "https://www.instagram.com/expressgadgetsltd",
+      href: "https://www.instagram.com/",
     },
     facebook: {
       label: "Facebook",
-      href: "https://www.facebook.com/people/Express-Gadgets-Limited/61592828986785/",
+      href: "https://www.facebook.com/",
     },
   },
   address: {
