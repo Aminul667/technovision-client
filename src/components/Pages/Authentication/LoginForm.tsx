@@ -2,6 +2,7 @@
 
 import { AppForm } from "@/components/app-form/app-form";
 import { Button } from "@/components/ui/button";
+import { SHOW_GOOGLE_SIGN_IN } from "@/constants/auth";
 import { authClient } from "@/lib/auth-client";
 import { loginSchema, TLoginFormValue } from "@/schema";
 import { Mail } from "lucide-react";
@@ -146,9 +147,13 @@ const LoginForm = () => {
               Login
             </Button>
 
-            <AuthDivider />
+            {SHOW_GOOGLE_SIGN_IN && (
+              <>
+                <AuthDivider />
 
-            <GoogleLogin />
+                <GoogleLogin />
+              </>
+            )}
           </>
         )}
       </AppForm>
