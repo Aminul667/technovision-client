@@ -2,6 +2,7 @@
 
 import { AppForm } from "@/components/app-form/app-form";
 import { Button } from "@/components/ui/button";
+import { SHOW_GOOGLE_SIGN_IN } from "@/constants/auth";
 import { authClient } from "@/lib/auth-client";
 import { signUpSchema, TSignUpFormValue } from "@/schema";
 import { Mail, UserRound } from "lucide-react";
@@ -139,9 +140,13 @@ const SignupForm = () => {
               Sign Up
             </Button>
 
-            <AuthDivider />
+            {SHOW_GOOGLE_SIGN_IN && (
+              <>
+                <AuthDivider />
 
-            <GoogleLogin />
+                <GoogleLogin />
+              </>
+            )}
           </>
         )}
       </AppForm>
